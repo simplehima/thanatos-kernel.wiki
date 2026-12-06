@@ -31,6 +31,8 @@ If a key module fails, the effects are serious:
 3. Skips symbols that another module in the set exports (module-to-module dependencies).
 4. Reports a CRC mismatch (`CRC sym module want= have=`) or a symbol the kernel doesn't export (`MISSING`).
 
+Expected result for all 8 v1.2 zips: `modules=324 checked=16618 ok=16617 crc_mismatch=0 missing=1`. The one missing symbol, `find_in_flight_task_in_one_workqueue`, is needed only by Samsung's debug module `sec_debug_ssld_info.ko`. It was the same in v1.1, which is device-tested, and it does not affect boot.
+
 A `MISSING` symbol means that module can't load. Check whether it loads on the stock kernel (`/proc/modules` on stock). If it doesn't load there either, it is fine.
 
 ## Base tree

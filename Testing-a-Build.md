@@ -36,12 +36,17 @@ adb shell su -c "dmesg | grep -c 'avc: denied'"                                 
 - [ ] Fingerprint unlock
 - [ ] Charging: `dumpsys battery` shows status 2 (charging) with the cable in
 
-## 5. Root (KSUN)
+## 5. Root (KSU, KSUN, SukiSU)
 
 ```
 adb shell su -c id                         # uid=0(root) ... context=u:r:ksu:s0
-adb shell su -c "/data/adb/ksud susfs load; /data/adb/ksud susfs version"   # v2.3.0
+adb shell su -c "/data/adb/ksud susfs load; /data/adb/ksud susfs version"   # v2.3.0 (KSUN, SukiSU)
 ```
+
+- [ ] The matching manager shows **Working**: KernelSU v3.3.1+ (KSU), KernelSU Next v3.4.2+ (KSUN), SukiSU Ultra v3.0.0+ (SukiSU)
+- [ ] SukiSU: the manager's SUSFS check works (`ksud susfs status`)
+- [ ] KSU: root works. SUSFS is not expected there.
+- [ ] `adb shell getenforce` shows `Enforcing` on normal zips, and `Permissive` **only** on `-Permissive` zips
 
 ## 6. Stability (most important)
 

@@ -1,13 +1,30 @@
-The KSUN build has **KernelSU Next** in the kernel. You manage root with the KernelSU Next manager app.
+Thanatos v1.2 has three root builds. Only one root can be active at a time. Vanilla has no root.
+
+| Zip | Root | Manager |
+|---|---|---|
+| KSU | KernelSU (tiann) v3.3.1 | KernelSU manager v3.3.1 or newer ([releases](https://github.com/tiann/KernelSU/releases)) |
+| KSUN | KernelSU Next v3.4.2 | KernelSU Next manager v3.4.2 or newer |
+| SukiSU | SukiSU Ultra v3.0.0 | SukiSU Ultra manager v3.0.0 or newer ([releases](https://github.com/SukiSU-Ultra/SukiSU-Ultra/releases)) |
 
 ## Manager
 
-- Install KernelSU Next manager **v3.4.2 or newer**. The manager and the kernel must speak the same interface; older managers show "unsupported".
+- Install the manager that matches your zip. The manager and the kernel must speak the same interface; older managers show "unsupported".
+- To switch root: install the new manager and uninstall the old one. Modules usually carry over, but test them.
 - Grant root per app in the Superuser tab. Shell (`com.android.shell`) needs root too if you use `adb shell su`.
+
+## Permissive zips
+
+The `-Permissive` zips are built with `CONFIG_SECURITY_SELINUX_ALWAYS_PERMISSIVE=y`. Writes to `/sys/fs/selinux/enforce` are forced to 0, so init cannot switch to enforcing, and `getenforce` shows `Permissive`. The normal zips are enforcing.
+
+**Warning:** this turns off a main Android security layer. Some banking and integrity checks detect it. Use it only if you need it, for example to debug denials or for mods that need it.
 
 ## SUSFS (root hiding)
 
-SUSFS hides root traces (mounts, paths, kernel symbols, uname, cmdline) from apps. With KernelSU Next 3.4.x, SUSFS is not built into the kernel. It is a separate module (`susfs_guard_lkm`) that the manager ships and loads.
+SUSFS v2.3.0 is a loadable module. It works with **KernelSU Next** and **SukiSU Ultra**, loaded by `ksud susfs`. The SukiSU kernel has a SUSFS extension stub, and its manager checks `ksud susfs status`.
+
+**Official KernelSU (KSU zip):** its manager does not integrate SUSFS. Root hiding there relies on the userspace modules below only. SUSFS through `ksud` is not available there, and not tested.
+
+SUSFS hides root traces (mounts, paths, kernel symbols, uname, cmdline) from apps. SUSFS is not built into the kernel. It is a separate module (`susfs_guard_lkm`) that the manager ships and loads. The commands below were tested on KSUN. On SukiSU they should be similar, but the autoload details are not tested.
 
 Turn on loading at every boot, once:
 

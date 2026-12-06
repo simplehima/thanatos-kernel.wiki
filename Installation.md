@@ -10,12 +10,30 @@
 
 Download from [Releases](https://github.com/simplehima/thanatos-kernel/releases/latest).
 
-| File | Use it if |
-|---|---|
-| `Thanatos-<ver>-<linux>-KSUN-A55-<date>.zip` | You want root. KernelSU Next is built in. |
-| `Thanatos-<ver>-<linux>-Vanilla-A55-<date>.zip` | You don't want root. |
-| `susfs_guard_lkm-...ko` | Optional. You don't need it: the KernelSU Next manager has its own copy. |
-| `SHA256SUMS.txt` | Checksums to verify the download |
+v1.2 has 8 zips, named `Thanatos-v1.2-6.1.177-<TAG>-A55-20261206.zip`:
+
+| TAG | Root | SELinux |
+|---|---|---|
+| `Vanilla` | None | Enforcing |
+| `Vanilla-Permissive` | None | Permissive |
+| `KSU` | KernelSU (tiann) v3.3.1 | Enforcing |
+| `KSU-Permissive` | KernelSU (tiann) v3.3.1 | Permissive |
+| `KSUN` | KernelSU Next v3.4.2 | Enforcing |
+| `KSUN-Permissive` | KernelSU Next v3.4.2 | Permissive |
+| `SukiSU` | SukiSU Ultra v3.0.0 | Enforcing |
+| `SukiSU-Permissive` | SukiSU Ultra v3.0.0 | Permissive |
+
+`SHA256SUMS.txt` has the checksums to verify the download.
+
+### Which one should I pick?
+
+- **Default: `KSUN`.** It is the most tested one.
+- **`KSU`** if you use the official KernelSU manager and modules.
+- **`SukiSU`** if you want SukiSU Ultra features.
+- **`Vanilla`** for no root, or if you use Magisk.
+- **`-Permissive`** only if you know you need it (debugging denials, mods that need it). It turns off a main Android security layer, and some banking or integrity checks detect it. See [[Root and SUSFS]].
+
+Only one root can be active at a time. Flash one zip, not several.
 
 Check the download (optional):
 
@@ -43,9 +61,17 @@ The first boot takes about as long as a normal boot.
 - Settings, About phone, Software information, **Kernel version** shows `6.1.x-Thanatos`.
 - Or over adb: `adb shell uname -r`.
 
-## Root (KSUN zip)
+## Root (KSU, KSUN, SukiSU zips)
 
-Install the **KernelSU Next manager v3.4.2 or newer** ([releases](https://github.com/KernelSU-Next/KernelSU-Next/releases)). Older managers show the kernel as unsupported. Then see [[Root and SUSFS]].
+Install the manager that matches your zip. Older managers show the kernel as unsupported.
+
+| Zip | Manager |
+|---|---|
+| KSU | KernelSU manager **v3.3.1 or newer** ([releases](https://github.com/tiann/KernelSU/releases)) |
+| KSUN | KernelSU Next manager **v3.4.2 or newer** ([releases](https://github.com/KernelSU-Next/KernelSU-Next/releases)) |
+| SukiSU | SukiSU Ultra manager **v3.0.0 or newer** ([releases](https://github.com/SukiSU-Ultra/SukiSU-Ultra/releases)) |
+
+Then see [[Root and SUSFS]].
 
 ## Updating to a new Thanatos version
 
@@ -53,5 +79,6 @@ Flash the new zip the same way. You don't need to restore the old kernel first.
 
 ## Coming from Magisk or another root
 
-- **Magisk-patched boot or init_boot:** restore your stock images before flashing the KSUN zip. Running two root solutions at once causes boot loops.
+- **Magisk-patched boot or init_boot:** restore your stock images before flashing a root zip. Running two root solutions at once causes boot loops.
 - **Another KernelSU kernel:** your KernelSU modules and app profiles stay.
+- **Switching between KSU, KSUN and SukiSU:** flash the new zip, install the matching manager and uninstall the other manager. Modules usually carry over, but test them.
